@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://jluhl5k6883t"]
+
+[ext_resource type="Texture2D" uid="uid://et8lchpxvxvu" path="res://assets/items/WhatsApp_Image_2025-12-02_at_12.56.58_PM-removebg-preview.png" id="1_vic61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7l3e"]
+size = Vector2(26, 81)
+
+[node name="Climb" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(22, 48)
+shape = SubResource("RectangleShape2D_b7l3e")
+
+[node name="WhatsAppImage20251202At12_56_58PmRemovebgPreview" type="Sprite2D" parent="CollisionShape2D"]
+position = Vector2(3.0517578e-05, 2)
+scale = Vector2(1.7380953, 1.7037038)
+texture = ExtResource("1_vic61")
+region_enabled = true
+region_rect = Rect2(153.55484, 231.82222, 21.256042, 54.169388)

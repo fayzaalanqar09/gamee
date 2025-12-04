@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://vpnecfyahe6"]
+
+[ext_resource type="Texture2D" uid="uid://dknnt5ngn0hlv" path="res://assets/items/gem.png" id="1_7q6lt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_efyv7"]
+radius = 27.885248
+
+[node name="Sprite2D" type="Sprite2D"]
+position = Vector2(35, 24.999998)
+scale = Vector2(1.2578125, 1.1015625)
+texture = ExtResource("1_7q6lt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.18013, 3.6312065)
+shape = SubResource("CircleShape2D_efyv7")

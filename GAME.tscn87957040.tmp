@@ -1,0 +1,160 @@
+[gd_scene load_steps=15 format=4 uid="uid://mc7gfnp8uxys"]
+
+[ext_resource type="PackedScene" uid="uid://cswheshouik14" path="res://rules_goals/game_logic.tscn" id="1_eeru4"]
+[ext_resource type="PackedScene" uid="uid://jnrusvm3gric" path="res://spaces/background.tscn" id="2_ce8u6"]
+[ext_resource type="Texture2D" uid="uid://co3lqb1uvas8b" path="res://assets/input-prompts/WhatsApp Image 2025-12-02 at 12.56.58 PM (1).jpeg" id="3_yxc3j"]
+[ext_resource type="PackedScene" uid="uid://danlrmsfmsros" path="res://spaces/tilemap.tscn" id="4_o6tti"]
+[ext_resource type="PackedScene" uid="uid://dthyncc3spfks" path="res://spaces/dangerzone.tscn" id="5_cdcye"]
+[ext_resource type="PackedScene" uid="uid://daf24t18h3n5e" path="res://coin/coin.tscn" id="6_ftpvn"]
+[ext_resource type="Texture2D" uid="uid://bjqboxowe07lw" path="res://assets/items/crystal.png" id="7_mcf5b"]
+[ext_resource type="PackedScene" uid="uid://jt80gv02u4f2" path="res://hud.tscn" id="8_vq32w"]
+[ext_resource type="PackedScene" uid="uid://dk0xon0k7ga23" path="res://components/enemy/enemy.tscn" id="9_c7dvr"]
+[ext_resource type="PackedScene" uid="uid://beuisy5yrw0bq" path="res://components/flag/flag.tscn" id="10_w0aao"]
+[ext_resource type="Script" uid="uid://boqbxvbja884q" path="res://scripts/multiplayer_camera.gd" id="11_2onvb"]
+[ext_resource type="PackedScene" uid="uid://8st4scqt06l8" path="res://components/player/player.tscn" id="12_lgh21"]
+[ext_resource type="PackedScene" uid="uid://mhssvlyo82th" path="res://assets/items/godot spirits/box.tscn" id="13_bnka5"]
+[ext_resource type="PackedScene" uid="uid://city0w6inuu3m" path="res://assets/items/godot spirits/key.tscn" id="14_uu6tj"]
+
+[node name="Main" type="Node2D"]
+
+[node name="GameLogic" parent="." instance=ExtResource("1_eeru4")]
+win_by_collecting_coins = true
+win_by_reaching_flag = true
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_ce8u6")]
+visible = false
+follow_viewport_enabled = true
+
+[node name="WhatsAppImage20251202At12_56_58Pm(1)" type="Sprite2D" parent="."]
+position = Vector2(526, 666.25)
+scale = Vector2(1.0570033, 1.1415621)
+texture = ExtResource("3_yxc3j")
+
+[node name="TileMap" parent="." instance=ExtResource("4_o6tti")]
+position = Vector2(45, 600)
+tile_map_data = PackedByteArray("AAD//wsAAwADAAMAAAAAAAsAAwABAAAAAAAGABAAAwAKAAIAAAAHABAAAwAKAAIAAAABAAkAAwAOAAIAAAACAAkAAwAOAAIAAAD//wgAAwAFAAIAAAAQAA4AAwABAAAAAAARAA4AAwABAAAAAAASAA4AAwABAAAAAAATAA4AAwABAAAAAAAUAA4AAwABAAAAAAAVAA4AAwABAAAAAAAWAA4AAwABAAAAAAAXAA4AAwABAAAAAAAYAA4AAwABAAAAAAAZAA4AAwABAAAAAAAaAA4AAwABAAAAAAAbAA4AAwABAAAAAAAcAA4AAwABAAAAAAAdAA4AAwABAAAAAAAeAA4AAwABAAAAAAAfAA4AAwABAAAAAAAbAAsAAwAFAAAAAAAbAAcAAwAHAAIAAAAaAAcAAwAHAAIAAAAZAAcAAwAHAAIAAAAbAAQAAwAHAAIAAAAbAAUAAwAHAAIAAAAbAAYAAwAHAAIAAAAHAAIAAwADAAMAAAAGAAIAAwADAAMAAAD//wUAAwAFAAIAAAAMAAoAAwAFAAEAAAANAAoAAwAFAAEAAAAOAAoAAwAFAAEAAAAPAAoAAwAFAAEAAAAOAAsAAwABAAAAAAD8/wsAAwABAAMAAAD//wYAAwAFAAIAAAD//wcAAwAFAAIAAAAYAAoAAwAHAAIAAAASAAsAAwACAAAAAAARAA0AAwABAAEAAAAUAA0AAwABAAMAAAATAA0AAwABAAMAAAAVAAsAAwAHAAIAAAD7/w4AAwABAAAAAAD8/w4AAwABAAAAAAD9/w4AAwABAAAAAAD+/w4AAwABAAAAAAD//w4AAwABAAAAAAAAAA4AAwABAAAAAAABAA4AAwABAAAAAAACAA4AAwABAAAAAAADAA4AAwABAAAAAAAEAA4AAwABAAAAAAAFAA4AAwABAAAAAAAHAAgAAwAAAAQAAAAIAAgAAwABAAQAAAAJAAgAAwACAAQAAAABAAsAAwABAAAAAAACAAsAAwABAAAAAAADAAsAAwABAAAAAAD8/wkAAwABAAQAAAD9/wkAAwACAAQAAAD7/wkAAwAAAAQAAAAPAA4AAwABAAAAAAAOAA4AAwABAAAAAAANAA4AAwABAAAAAAAMAA4AAwABAAAAAAAGAA4AAwABAAAAAAANAAsAAwAAAAAAAAANAAwAAwAAAAEAAAAOAAwAAwABAAEAAAAPAAsAAwACAAAAAAAPAAwAAwACAAEAAAAQAAsAAwAAAAAAAAAQAAwAAwABAAEAAAARAAsAAwABAAAAAAARAAwAAwABAAEAAAASAAwAAwACAAEAAAANAA0AAwAAAAEAAAAOAA0AAwABAAEAAAAPAA0AAwABAAEAAAAQAA0AAwAAAAEAAAASAA0AAwACAAEAAAAcAAsAAwABAAAAAAAcAAwAAwABAAEAAAAcAA0AAwABAAEAAAAdAAsAAwABAAAAAAAdAAwAAwABAAEAAAAdAA0AAwABAAEAAAAeAAsAAwABAAAAAAAeAAwAAwABAAEAAAAeAA0AAwABAAEAAAAfAAsAAwABAAAAAAAfAAwAAwABAAEAAAAfAA0AAwABAAEAAAD7/wYAAwAAAAQAAAD8/wYAAwABAAQAAAD9/wYAAwABAAQAAAADAAUAAwABAAQAAAAEAAUAAwABAAQAAAAFAAUAAwABAAQAAAAGAAUAAwABAAQAAAACAAUAAwAAAAQAAAAHAAUAAwACAAQAAAD7/wIAAwAAAAQAAAD8/wIAAwABAAQAAAD9/wIAAwACAAQAAAD+/wYAAwACAAQAAAANAAYAAwABAAQAAAAOAAYAAwABAAQAAAAPAAYAAwACAAQAAAAMAAYAAwAAAAQAAAAaAAYAAwACAAQAAAAaAAgAAwAHAAIAAAAZAAkAAwAHAAIAAAAZAAoAAwAHAAIAAAAXAAsAAwAHAAIAAAAWAAsAAwAHAAIAAAATAAYAAwAAAAQAAAAUAAUAAwADAAIAAAAUAAYAAwABAAQAAAAVAAYAAwABAAQAAAAWAAYAAwABAAQAAAAXAAYAAwABAAQAAAAYAAYAAwABAAQAAAAZAAYAAwABAAQAAAAcAAcAAwAAAAQAAAAdAAcAAwABAAQAAAAeAAcAAwACAAQAAAAeAAMAAwAAAAQAAAAfAAMAAwAAAAQAAAAgAAMAAwABAAQAAAAhAAMAAwACAAQAAAASAAIAAwAAAAQAAAATAAIAAwABAAQAAAAUAAIAAwACAAQAAAAJAAIAAwAAAAQAAAAKAAIAAwABAAQAAAALAAIAAwACAAQAAAD+/woAAwAEAAQAAAAQAAMAAwAEAAQAAAANAAMAAwAEAAQAAAAcAAQAAwAEAAQAAAAAAAMAAwAEAAQAAAAAAAoABAALABIAAAABAAoABAAMABIAAAAEAAQABAALABIAAAAFAAQABAAMABIAAAAfAAIABAALABIAAAAgAAIABAAMABIAAAAdAAoABAALABIAAAAeAAoABAAMABIAAAAWAA0ABAALABIAAAAXAA0ABAAMABIAAAA=")
+
+[node name="Dangerzone" parent="." instance=ExtResource("5_cdcye")]
+position = Vector2(1062, 1071)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("6_ftpvn")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1472, 320)
+texture = ExtResource("7_mcf5b")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("6_ftpvn")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1600, 256)
+texture = ExtResource("7_mcf5b")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("6_ftpvn")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1728, 320)
+texture = ExtResource("7_mcf5b")
+tint = Color(1, 1, 0, 1)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("6_ftpvn")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(1341, 752)
+texture = ExtResource("7_mcf5b")
+tint = Color(1, 1, 0, 1)
+
+[node name="HUD" parent="." instance=ExtResource("8_vq32w")]
+
+[node name="Enemy" parent="." instance=ExtResource("9_c7dvr")]
+position = Vector2(1600, 704)
+
+[node name="Enemy2" parent="." instance=ExtResource("9_c7dvr")]
+position = Vector2(1920, 576)
+
+[node name="Enemy3" parent="." instance=ExtResource("9_c7dvr")]
+position = Vector2(1998, 887)
+
+[node name="Flag" parent="." instance=ExtResource("10_w0aao")]
+position = Vector2(2094, 247)
+
+[node name="MultiplayerCamera" type="Camera2D" parent="."]
+position = Vector2(0, 15)
+enabled = false
+limit_left = 0
+limit_bottom = 1080
+position_smoothing_enabled = true
+script = ExtResource("11_2onvb")
+
+[node name="Player2" parent="." instance=ExtResource("12_lgh21")]
+position = Vector2(29, 1032)
+
+[node name="Camera2D" type="Camera2D" parent="Player2"]
+position = Vector2(0, 2)
+zoom = Vector2(5, 5)
+
+[node name="WhatsAppImage20251202At12_56_58PmRemovebgPreview" parent="." instance=ExtResource("13_bnka5")]
+position = Vector2(705, 778)
+scale = Vector2(1.8970594, 2.1666667)
+
+[node name="Area2D" parent="." instance=ExtResource("14_uu6tj")]
+position = Vector2(54, 685)
+
+[node name="Area2D2" parent="." instance=ExtResource("14_uu6tj")]
+position = Vector2(-57, 873)
+
+[node name="Coin" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(106, 1031)
+
+[node name="Coin2" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(-3, 905)
+
+[node name="Coin3" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(79, 936)
+
+[node name="Coin4" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(225, 952)
+
+[node name="Coin5" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(440, 1028)
+
+[node name="Coin6" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(290, 834)
+
+[node name="Coin7" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(498, 935)
+
+[node name="Coin8" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(688, 1030)
+
+[node name="Coin9" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(886, 1032)
+
+[node name="Coin10" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(959, 936)
+
+[node name="Coin11" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(687, 945)
+
+[node name="Coin12" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(876, 773)
+
+[node name="Coin13" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(684, 762)
+
+[node name="Coin14" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(473, 659)
+
+[node name="Coin15" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(1055, 664)
+
+[node name="Coin16" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(161, 739)
+
+[node name="Coin17" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(-44, 648)
+
+[node name="Coin18" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(-85, 773)
+
+[node name="Coin19" parent="." instance=ExtResource("6_ftpvn")]
+position = Vector2(-100, 873)

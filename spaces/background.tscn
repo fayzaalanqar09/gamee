@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://jnrusvm3gric"]
+
+[ext_resource type="Texture2D" uid="uid://co3lqb1uvas8b" path="res://assets/input-prompts/WhatsApp Image 2025-12-02 at 12.56.58 PM (1).jpeg" id="1_atv8a"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+
+[node name="WhatsAppImage20251202At12_56_58Pm(1)" type="Sprite2D" parent="."]
+position = Vector2(422, 667.75)
+scale = Vector2(0.9120521, 1.1596931)
+texture = ExtResource("1_atv8a")
+
+[node name="WhatsAppImage20251202At12_56_58Pm(1)2" type="Sprite2D" parent="."]
+position = Vector2(1540, 664.75)
+scale = Vector2(0.9120521, 1.1596931)
+texture = ExtResource("1_atv8a")
